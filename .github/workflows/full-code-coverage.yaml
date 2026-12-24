@@ -31,7 +31,10 @@ jobs:
       - name: format coverage
         run: dart run coverage:format_coverage --base-directory=. --report-on=./lib --lcov --in coverage --out coverage/lcov.info
 
-      - uses: VeryGoodOpenSource/very_good_coverage@c953fca3e24a915e111cc6f55f03f756dcb3964c # v3.0.0
-        with:
-          path: "./coverage/lcov.info"
-          min_coverage: 100
+      - name: check 100% line coverage
+        run: |
+          awk -F: '/^LF:/ {found += $2} /^LH:/ {hit += $2} END {
+            if (found == 0) { print "no coverage data found"; exit 1 }
+            printf "line coverage: %.2f%% (%d/%d)\n", hit * 100 / found, hit, found
+            if (hit != found) exit 1
+          }' coverage/lcov.info
