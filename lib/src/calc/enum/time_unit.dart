@@ -1,11 +1,7 @@
-enum TimeUnit {
+enum TimeUnit(final int factorSeconds, final String displayName) {
   second(1, "sec"),
   minute(60, "min"),
   hour(60 * 60, "hr");
-
-  final int factorSeconds;
-  final String displayName;
-  TimeUnit(this.factorSeconds, this.displayName);
 
   double convertFactor({required TimeUnit toTime}) =>
       factorSeconds / toTime.factorSeconds;

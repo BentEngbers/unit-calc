@@ -7,17 +7,15 @@ import 'package:unit_calc/unit_calc.dart';
 /// An amount of mass divided by a time unit\
 /// Example: `5 mg/min`
 @immutable
-final class MassPerTime implements Number {
-  final num _value;
-  final TimeUnit perTimeUnit;
-  final MassUnit massUnit;
-  const MassPerTime(this._value, this.massUnit, this.perTimeUnit)
-    : assert(_value >= 0);
+final class const MassPerTime(
+  final num _value,
+  final MassUnit massUnit,
+  final TimeUnit perTimeUnit,
+) implements Number {
+  this : assert(_value >= 0);
 
   const MassPerTime.zero([MassUnit? massUnit, TimeUnit? perTimeUnit])
-    : _value = 0,
-      massUnit = massUnit ?? MassUnit.kiloGram,
-      perTimeUnit = perTimeUnit ?? TimeUnit.second;
+    : this(0, massUnit ?? MassUnit.kiloGram, perTimeUnit ?? TimeUnit.second);
 
   @override
   bool operator ==(Object other) =>

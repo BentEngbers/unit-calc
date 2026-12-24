@@ -10,20 +10,18 @@ import 'package:unit_calc/src/exceptions.dart';
 @immutable
 /// An amount of mass divided by a mass unit per time unit \
 /// Example: `5 mg/kg/hour`
-class MassPerMassTime implements Number {
-  final num _value;
-  final MassUnit massUnit;
-  final MassUnit perMassUnit;
-  final TimeUnit perTimeUnit;
-  const MassPerMassTime(
-    this._value,
-    this.massUnit,
-    this.perMassUnit,
-    this.perTimeUnit,
-  ) : assert(_value >= 0);
-  const MassPerMassTime.perKg(this._value, this.massUnit, this.perTimeUnit)
-    : perMassUnit = MassUnit.kiloGram,
-      assert(_value >= 0);
+class const MassPerMassTime(
+  final num _value,
+  final MassUnit massUnit,
+  final MassUnit perMassUnit,
+  final TimeUnit perTimeUnit,
+) implements Number {
+  this : assert(_value >= 0);
+  const MassPerMassTime.perKg(
+    num value,
+    MassUnit massUnit,
+    TimeUnit perTimeUnit,
+  ) : this(value, massUnit, MassUnit.kiloGram, perTimeUnit);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>

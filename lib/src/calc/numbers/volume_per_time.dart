@@ -6,12 +6,12 @@ import 'package:unit_calc/unit_calc.dart';
 /// A volume divided by time \
 /// Example: `5 ml/min`
 @immutable
-class VolumePerTime implements Number {
-  final num _value;
-  final TimeUnit timeUnit;
-  final VolumeUnit volumeUnit;
-  const VolumePerTime(this._value, this.volumeUnit, this.timeUnit)
-    : assert(_value >= 0);
+class const VolumePerTime(
+  final num _value,
+  final VolumeUnit volumeUnit,
+  final TimeUnit timeUnit,
+) implements Number {
+  this : assert(_value >= 0);
 
   @override
   String toString() => toDisplayString();

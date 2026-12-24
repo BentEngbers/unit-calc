@@ -6,10 +6,7 @@ class InvalidMassUnitException implements Exception {
       'InvalidMassUnitException: The given string was an invalid MassUnit';
 }
 
-class InvalidJsonException implements Exception {
-  final String json;
-  InvalidJsonException(this.json);
-
+class InvalidJsonException(final String json) implements Exception {
   @override
   String toString() => "InvalidJsonException: \"$json\"";
 }

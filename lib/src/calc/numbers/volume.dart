@@ -6,19 +6,13 @@ import 'package:unit_calc/unit_calc.dart';
 /// A volume
 /// Example: `5 ml`
 @immutable
-final class Volume implements Number {
-  final VolumeUnit unit;
-  final num _value;
+final class const Volume(final num _value, final VolumeUnit unit)
+    implements Number {
+  this : assert(_value >= 0);
 
-  const Volume(this._value, this.unit) : assert(_value >= 0);
+  const Volume.milliLiters(num value) : this(value, VolumeUnit.milliLiters);
 
-  const Volume.milliLiters(this._value)
-    : unit = VolumeUnit.milliLiters,
-      assert(_value >= 0);
-
-  const Volume.liters(this._value)
-    : unit = VolumeUnit.liter,
-      assert(_value >= 0);
+  const Volume.liters(num value) : this(value, VolumeUnit.liter);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

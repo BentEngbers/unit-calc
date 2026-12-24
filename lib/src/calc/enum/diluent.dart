@@ -1,8 +1,5 @@
-enum Diluent {
+enum Diluent(final String value) {
   // ignore: constant_identifier_names
   NaCl("NaCl 0.9%"),
-  glucose("Glucose 5%");
-
-  final String value;
-  Diluent(this.value);
+  glucose("Glucose 5%"),
 }

@@ -6,21 +6,19 @@ import 'package:unit_calc/unit_calc.dart';
 @immutable
 /// An amount of mass divided by another mass unit\
 /// Example: `5 mg / kg`
-class MassPerMass implements Number {
-  final num _value;
+class const MassPerMass(
+  final num _value,
 
   /// the mass unit. If you have 5 mg/kg ,then mg is the mass unit.
-  final MassUnit massUnit;
+  final MassUnit massUnit,
 
   /// the mass unit that divides. If you have 5mg/kg ,then kg is the dividing mass unit.
-  final MassUnit perMassUnit;
+  final MassUnit perMassUnit,
+) implements Number {
+  this : assert(_value >= 0);
 
-  const MassPerMass(this._value, this.massUnit, this.perMassUnit)
-    : assert(_value >= 0);
-
-  const MassPerMass.perKg(this._value, this.massUnit)
-    : perMassUnit = MassUnit.kiloGram,
-      assert(_value >= 0);
+  const MassPerMass.perKg(num value, MassUnit massUnit)
+    : this(value, massUnit, MassUnit.kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       "${NumberUtils.toDecimalString(_value, override, format)} ${massUnit.displayName}/${perMassUnit.displayName}";

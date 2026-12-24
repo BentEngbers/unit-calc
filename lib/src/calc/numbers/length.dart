@@ -7,22 +7,13 @@ import 'package:unit_calc/src/exceptions.dart';
 /// A length \
 /// Example: `170 cm`, `30 m`
 @immutable
-class Length implements Number {
-  final num _value;
-  final LengthUnit unit;
+class const Length(final num _value, final LengthUnit unit) implements Number {
+  this : assert(_value >= 0);
+  const Length.zero([LengthUnit? unit]) : this(0, unit ?? LengthUnit.meter);
 
-  const Length(this._value, this.unit) : assert(_value >= 0);
-  const Length.zero([LengthUnit? unit])
-    : _value = 0,
-      unit = unit ?? LengthUnit.meter;
+  const Length.centiMeters(num value) : this(value, LengthUnit.centiMeter);
 
-  const Length.centiMeters(this._value)
-    : unit = LengthUnit.centiMeter,
-      assert(_value >= 0);
-
-  const Length.meters(this._value)
-    : unit = LengthUnit.meter,
-      assert(_value >= 0);
+  const Length.meters(num value) : this(value, LengthUnit.meter);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       '${NumberUtils.toDecimalString(_value, override, format)} ${unit.displayName}';

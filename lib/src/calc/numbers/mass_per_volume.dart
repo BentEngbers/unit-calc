@@ -6,18 +6,19 @@ import 'package:unit_calc/unit_calc.dart';
 /// A mass divided by a volume
 /// Example: `5 mg/ml`
 @immutable
-class MassPerVolume implements Number {
-  final num _value;
-  final MassUnit massUnit;
-  final VolumeUnit volumeUnit;
-
-  const MassPerVolume(this._value, this.massUnit, this.volumeUnit)
-    : assert(_value >= 0);
+class const MassPerVolume(
+  final num _value,
+  final MassUnit massUnit,
+  final VolumeUnit volumeUnit,
+) implements Number {
+  this : assert(_value >= 0);
 
   const MassPerVolume.zero([MassUnit? massUnit, VolumeUnit? volumeUnit])
-    : _value = 0,
-      massUnit = massUnit ?? MassUnit.kiloGram,
-      volumeUnit = volumeUnit ?? VolumeUnit.milliLiters;
+    : this(
+        0,
+        massUnit ?? MassUnit.kiloGram,
+        volumeUnit ?? VolumeUnit.milliLiters,
+      );
 
   Mass operator *(Volume volume) =>
       Mass(volume.asNumber(volumeUnit) * _value, massUnit);

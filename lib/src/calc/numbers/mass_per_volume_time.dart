@@ -9,17 +9,13 @@ import 'package:unit_calc/src/exceptions.dart';
 /// A mass divided by a volume and by time\
 /// Example: `5 mg/ml/min`
 @immutable
-class MassPerVolumeTime implements Number {
-  final num _value;
-  final MassUnit massUnit;
-  final TimeUnit timeUnit;
-  final VolumeUnit volumeUnit;
-  const MassPerVolumeTime(
-    this._value,
-    this.massUnit,
-    this.volumeUnit,
-    this.timeUnit,
-  ) : assert(_value >= 0);
+class const MassPerVolumeTime(
+  final num _value,
+  final MassUnit massUnit,
+  final VolumeUnit volumeUnit,
+  final TimeUnit timeUnit,
+) implements Number {
+  this : assert(_value >= 0);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>

@@ -10,23 +10,20 @@ import 'package:unit_calc/src/exceptions.dart';
 /// An amount of mass divided by a volume and another mass unit\
 /// Example: `5 mg/ml/kg`
 @immutable
-class MassPerVolumeMass implements Number {
-  final num _value;
-  final MassUnit massUnit;
-  final VolumeUnit perVolumeUnit;
+class const MassPerVolumeMass(
+  final num _value,
+  final MassUnit massUnit,
+  final VolumeUnit perVolumeUnit,
 
   /// the mass unit that divides the [massUnit]. If you have 5 mg/ml/kg ,then kg is the [perMassUnit].
-  final MassUnit perMassUnit;
-
-  const MassPerVolumeMass(
-    this._value,
-    this.massUnit,
-    this.perVolumeUnit,
-    this.perMassUnit,
-  ) : assert(_value >= 0);
-  const MassPerVolumeMass.perKg(this._value, this.massUnit, this.perVolumeUnit)
-    : perMassUnit = MassUnit.kiloGram,
-      assert(_value >= 0);
+  final MassUnit perMassUnit,
+) implements Number {
+  this : assert(_value >= 0);
+  const MassPerVolumeMass.perKg(
+    num value,
+    MassUnit massUnit,
+    VolumeUnit perVolumeUnit,
+  ) : this(value, massUnit, perVolumeUnit, MassUnit.kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       "${NumberUtils.toDecimalString(_value, override, format)} ${massUnit.displayName}/${perVolumeUnit.displayName}/${perMassUnit.displayName}";

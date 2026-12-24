@@ -7,10 +7,10 @@ const _kgName = "kg";
 const _gramName = "g";
 const _uName = "U";
 
-sealed class MassUnit {
-  final String displayName;
-  final num factorNanoGr;
-  const MassUnit({required this.displayName, required this.factorNanoGr});
+sealed class const MassUnit({
+  required final String displayName,
+  required final num factorNanoGr,
+}) {
   static const kiloGram = KiloGram._();
   static const gram = Gram._();
   static const milliGram = MilliGram._();

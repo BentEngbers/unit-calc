@@ -1,10 +1,6 @@
-enum LengthUnit {
+enum LengthUnit(final int factorToCentiMeter, final String displayName) {
   meter(100, "m"),
   centiMeter(1, "cm");
-
-  final String displayName;
-  final int factorToCentiMeter;
-  LengthUnit(this.factorToCentiMeter, this.displayName);
 
   double convertFactor({required LengthUnit toLength}) =>
       factorToCentiMeter / toLength.factorToCentiMeter;

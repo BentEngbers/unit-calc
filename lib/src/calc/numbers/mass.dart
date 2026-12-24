@@ -6,23 +6,14 @@ import 'package:unit_calc/unit_calc.dart';
 /// A mass \
 /// Example: `5 mg`
 @immutable
-class Mass implements Number {
-  final num _value;
-  final MassUnit unit;
+class const Mass(final num _value, final MassUnit unit) implements Number {
+  this : assert(_value >= 0);
 
-  const Mass(this._value, this.unit) : assert(_value >= 0);
+  const Mass.kiloGrams(num value) : this(value, MassUnit.kiloGram);
 
-  const Mass.kiloGrams(this._value)
-    : unit = MassUnit.kiloGram,
-      assert(_value >= 0);
+  const Mass.milliGrams(num value) : this(value, MassUnit.milliGram);
 
-  const Mass.milliGrams(this._value)
-    : unit = MassUnit.milliGram,
-      assert(_value >= 0);
-
-  const Mass.zero([MassUnit? unit])
-    : _value = 0,
-      unit = unit ?? MassUnit.kiloGram;
+  const Mass.zero([MassUnit? unit]) : this(0, unit ?? MassUnit.kiloGram);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
