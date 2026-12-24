@@ -12,6 +12,6 @@ enum SyringeSizes {
   ml50(50);
 
   final double value;
-  const SyringeSizes(this.value);
+  SyringeSizes(this.value);
   Volume get volume => Volume(value, VolumeUnit.milliLiters);
 }

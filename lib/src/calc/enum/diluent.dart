@@ -4,5 +4,5 @@ enum Diluent {
   glucose("Glucose 5%");
 
   final String value;
-  const Diluent(this.value);
+  Diluent(this.value);
 }

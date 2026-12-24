@@ -5,7 +5,7 @@ enum TimeUnit {
 
   final int factorSeconds;
   final String displayName;
-  const TimeUnit(this.factorSeconds, this.displayName);
+  TimeUnit(this.factorSeconds, this.displayName);
 
   double convertFactor({required TimeUnit toTime}) =>
       factorSeconds / toTime.factorSeconds;

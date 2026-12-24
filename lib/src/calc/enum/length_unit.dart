@@ -4,7 +4,7 @@ enum LengthUnit {
 
   final String displayName;
   final int factorToCentiMeter;
-  const LengthUnit(this.factorToCentiMeter, this.displayName);
+  LengthUnit(this.factorToCentiMeter, this.displayName);
 
   double convertFactor({required LengthUnit toLength}) =>
       factorToCentiMeter / toLength.factorToCentiMeter;

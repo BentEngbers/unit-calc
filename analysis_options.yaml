@@ -15,9 +15,13 @@ include: package:lints/recommended.yaml
 
 # Uncomment the following section to specify additional rules.
 
-# linter:
-#   rules:
-#     - camel_case_types
+linter:
+  rules:
+    require_trailing_commas: true
+    always_declare_return_types: true
+    unnecessary_const_in_enum_constructor: true
+    avoid_final_parameters: true
+    var_with_no_type_annotation: true
 
 # analyzer:
 #   exclude:
@@ -28,7 +32,3 @@ include: package:lints/recommended.yaml
 
 # For additional information about configuring this file, see
 # https://dart.dev/guides/language/analysis-options
-linter:
-  rules:
-    require_trailing_commas: true
-    always_declare_return_types: true
