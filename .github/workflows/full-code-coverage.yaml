@@ -6,25 +6,26 @@ on:
 jobs:
   full-test-coverage:
     runs-on: ubuntu-latest
+    container:
+      image: dart:3.14
     steps:
       - name: checkout repo
         uses: actions/checkout@v4
 
-      - name: install dart
-        uses: dart-lang/setup-dart@v1
-
-      - name: setup just
-        uses: extractions/setup-just@v1
-
       - name: Cache pub dependencies
-        id: cache-pub-dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
-          path: ${{env.PUB_CACHE}}
-          key: ${{ runner.os }}-${{env.DART_HOME}}
+          path: /root/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
+
+      - name: get dependencies
+        run: dart pub get
 
       - name: run tests
-        run: just test-coverage
+        run: dart test --file-reporter="json:test-results.json" --coverage=./coverage/
+
+      - name: format coverage
+        run: dart run coverage:format_coverage --base-directory=. --report-on=./lib --lcov --in coverage --out coverage/lcov.info
 
       - uses: VeryGoodOpenSource/very_good_coverage@v2
         with:
