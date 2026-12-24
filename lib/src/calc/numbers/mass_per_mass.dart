@@ -63,9 +63,9 @@ class MassPerMass implements Number {
     toPerMass,
   );
 
-  MassPerMass as({MassUnit? massUnit, MassUnit? perMassUnit}) => _toMassUnit(
-    massUnit ?? this.massUnit,
-  )._toPerMassUnit(perMassUnit ?? this.perMassUnit);
+  MassPerMass as({MassUnit? massUnit, MassUnit? perMassUnit}) =>
+      _toMassUnit(massUnit ?? this.massUnit)
+          ._toPerMassUnit(perMassUnit ?? this.perMassUnit);
 
   num asNumber({MassUnit? massUnit, MassUnit? perMassUnit}) =>
       as(massUnit: massUnit, perMassUnit: perMassUnit)._value;

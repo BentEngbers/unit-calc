@@ -94,9 +94,10 @@ class MassPerMassTime implements Number {
     MassUnit? massUnit,
     MassUnit? perMassUnit,
     TimeUnit? perTimeUnit,
-  }) => _toMassUnit(massUnit ?? this.massUnit)
-      ._toPerMassUnit(perMassUnit ?? this.perMassUnit)
-      ._toPerTimeUnit(perTimeUnit ?? this.perTimeUnit);
+  }) =>
+      _toMassUnit(massUnit ?? this.massUnit)
+          ._toPerMassUnit(perMassUnit ?? this.perMassUnit)
+          ._toPerTimeUnit(perTimeUnit ?? this.perTimeUnit);
 
   num asNumber({
     MassUnit? massUnit,

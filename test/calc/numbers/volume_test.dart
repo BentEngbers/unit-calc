@@ -36,17 +36,15 @@ void main() {
     });
     test("check the toFixedDecimalString method", () {
       expect(
-        const Volume.milliLiters(
-          10,
-        ).toDisplayString((minDigit: 2, maxDigit: 2)),
+        const Volume.milliLiters(10)
+            .toDisplayString((minDigit: 2, maxDigit: 2)),
         "10.00 ml",
       );
     });
     test("check the toFixedDecimalString method", () {
       expect(
-        const Volume.milliLiters(
-          5.5,
-        ).toDisplayString((minDigit: 0, maxDigit: 0)),
+        const Volume.milliLiters(5.5)
+            .toDisplayString((minDigit: 0, maxDigit: 0)),
         "6 ml",
       );
     });

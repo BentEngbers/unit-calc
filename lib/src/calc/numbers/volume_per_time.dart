@@ -51,9 +51,8 @@ class VolumePerTime implements Number {
   );
 
   VolumePerTime as([VolumeUnit? volumeUnit, TimeUnit? timeUnit]) =>
-      _toPerTimeUnit(
-        timeUnit ?? this.timeUnit,
-      )._toVolumeUnit(volumeUnit ?? this.volumeUnit);
+      _toPerTimeUnit(timeUnit ?? this.timeUnit)
+          ._toVolumeUnit(volumeUnit ?? this.volumeUnit);
 
   num asNumber([VolumeUnit? volumeUnit, TimeUnit? timeUnit]) =>
       as(volumeUnit, timeUnit)._value;

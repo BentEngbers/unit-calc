@@ -74,9 +74,8 @@ class MassPerVolumeTime implements Number {
   );
 
   MassPerVolumeTime as(VolumeUnit? volumeUnit, MassUnit? massUnit) =>
-      _toMassUnit(
-        massUnit ?? this.massUnit,
-      )._toPerVolumeUnit(volumeUnit ?? this.volumeUnit);
+      _toMassUnit(massUnit ?? this.massUnit)
+          ._toPerVolumeUnit(volumeUnit ?? this.volumeUnit);
 
   num asNumber([VolumeUnit? volumeUnit, MassUnit? massUnit]) =>
       as(volumeUnit, massUnit)._value;

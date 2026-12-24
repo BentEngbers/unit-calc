@@ -62,9 +62,9 @@ final class MassPerTime implements Number {
     perTimeUnit,
   );
 
-  MassPerTime as([MassUnit? massUnit, TimeUnit? perTimeUnit]) => _toMassUnit(
-    massUnit ?? this.massUnit,
-  )._toTimeUnit(perTimeUnit ?? this.perTimeUnit);
+  MassPerTime as([MassUnit? massUnit, TimeUnit? perTimeUnit]) =>
+      _toMassUnit(massUnit ?? this.massUnit)
+          ._toTimeUnit(perTimeUnit ?? this.perTimeUnit);
 
   num asNumber([MassUnit? massUnit, TimeUnit? perTimeUnit]) =>
       as(massUnit, perTimeUnit)._value;

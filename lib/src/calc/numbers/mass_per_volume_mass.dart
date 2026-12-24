@@ -97,9 +97,10 @@ class MassPerVolumeMass implements Number {
     VolumeUnit? volumeUnit,
     MassUnit? massUnit,
     MassUnit? perMassUnit,
-  }) => _toMassUnit(massUnit ?? this.massUnit)
-      ._toVolumeUnit(volumeUnit ?? perVolumeUnit)
-      ._toPerMassUnit(perMassUnit ?? this.perMassUnit);
+  }) =>
+      _toMassUnit(massUnit ?? this.massUnit)
+          ._toVolumeUnit(volumeUnit ?? perVolumeUnit)
+          ._toPerMassUnit(perMassUnit ?? this.perMassUnit);
 
   num asNumber({
     VolumeUnit? volumeUnit,
