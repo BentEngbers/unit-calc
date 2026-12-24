@@ -55,7 +55,6 @@ class MassPerVolume implements Number {
   @override
   String toJson() => "$_value ${massUnit.toJson()}/${volumeUnit.toJson()}";
 
-  @override
   factory MassPerVolume.fromJson(String json) =>
       switch (ParseUtilities.splitString(json)) {
         (String value, [String mass, String volume]) => MassPerVolume(
