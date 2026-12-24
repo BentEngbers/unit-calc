@@ -17,11 +17,9 @@ class const MassPerMassTime(
   final TimeUnit perTimeUnit,
 ) implements Number {
   this : assert(_value >= 0);
-  const MassPerMassTime.perKg(
-    num value,
-    MassUnit massUnit,
-    TimeUnit perTimeUnit,
-  ) : this(value, massUnit, .kiloGram, perTimeUnit);
+
+  const new perKg(num value, MassUnit massUnit, TimeUnit perTimeUnit)
+    : this(value, massUnit, .kiloGram, perTimeUnit);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>

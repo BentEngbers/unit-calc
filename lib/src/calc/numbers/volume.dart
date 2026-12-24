@@ -10,9 +10,10 @@ final class const Volume(final num _value, final VolumeUnit unit)
     implements Number {
   this : assert(_value >= 0);
 
-  const Volume.milliLiters(num value) : this(value, .milliLiters);
+  const new milliLiters(num value) : this(value, .milliLiters);
 
-  const Volume.liters(num value) : this(value, .liter);
+  const new liters(num value) : this(value, .liter);
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

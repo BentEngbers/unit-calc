@@ -9,11 +9,11 @@ import 'package:unit_calc/src/exceptions.dart';
 @immutable
 class const Length(final num _value, final LengthUnit unit) implements Number {
   this : assert(_value >= 0);
-  const Length.zero([LengthUnit? unit]) : this(0, unit ?? .meter);
+  const new zero([LengthUnit? unit]) : this(0, unit ?? .meter);
 
-  const Length.centiMeters(num value) : this(value, .centiMeter);
+  const new centiMeters(num value) : this(value, .centiMeter);
 
-  const Length.meters(num value) : this(value, .meter);
+  const new meters(num value) : this(value, .meter);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       '${NumberUtils.toDecimalString(_value, override, format)} ${unit.displayName}';

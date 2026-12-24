@@ -1,6 +1,4 @@
-class InvalidMassUnitException implements Exception {
-  const InvalidMassUnitException();
-
+class const InvalidMassUnitException() implements Exception {
   @override
   String toString() =>
       'InvalidMassUnitException: The given string was an invalid MassUnit';

@@ -9,11 +9,11 @@ import 'package:unit_calc/unit_calc.dart';
 class const Mass(final num _value, final MassUnit unit) implements Number {
   this : assert(_value >= 0);
 
-  const Mass.kiloGrams(num value) : this(value, .kiloGram);
+  const new kiloGrams(num value) : this(value, .kiloGram);
 
-  const Mass.milliGrams(num value) : this(value, .milliGram);
+  const new milliGrams(num value) : this(value, .milliGram);
 
-  const Mass.zero([MassUnit? unit]) : this(0, unit ?? .kiloGram);
+  const new zero([MassUnit? unit]) : this(0, unit ?? .kiloGram);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>

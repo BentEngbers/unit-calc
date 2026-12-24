@@ -17,7 +17,7 @@ class const MassPerMass(
 ) implements Number {
   this : assert(_value >= 0);
 
-  const MassPerMass.perKg(num value, MassUnit massUnit)
+  const new perKg(num value, MassUnit massUnit)
     : this(value, massUnit, .kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>

@@ -13,7 +13,7 @@ class const MassPerVolume(
 ) implements Number {
   this : assert(_value >= 0);
 
-  const MassPerVolume.zero([MassUnit? massUnit, VolumeUnit? volumeUnit])
+  const new zero([MassUnit? massUnit, VolumeUnit? volumeUnit])
     : this(0, massUnit ?? .kiloGram, volumeUnit ?? .milliLiters);
 
   Mass operator *(Volume volume) =>

@@ -14,7 +14,7 @@ final class const MassPerTime(
 ) implements Number {
   this : assert(_value >= 0);
 
-  const MassPerTime.zero([MassUnit? massUnit, TimeUnit? perTimeUnit])
+  const new zero([MassUnit? massUnit, TimeUnit? perTimeUnit])
     : this(0, massUnit ?? .kiloGram, perTimeUnit ?? .second);
 
   @override

@@ -19,11 +19,8 @@ class const MassPerVolumeMass(
   final MassUnit perMassUnit,
 ) implements Number {
   this : assert(_value >= 0);
-  const MassPerVolumeMass.perKg(
-    num value,
-    MassUnit massUnit,
-    VolumeUnit perVolumeUnit,
-  ) : this(value, massUnit, perVolumeUnit, .kiloGram);
+  const new perKg(num value, MassUnit massUnit, VolumeUnit perVolumeUnit)
+    : this(value, massUnit, perVolumeUnit, .kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       "${NumberUtils.toDecimalString(_value, override, format)} ${massUnit.displayName}/${perVolumeUnit.displayName}/${perMassUnit.displayName}";

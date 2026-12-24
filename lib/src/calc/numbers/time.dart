@@ -7,10 +7,10 @@ import 'package:unit_calc/unit_calc.dart';
 class const Time(final num _value, final TimeUnit unit)
     implements Number, Comparable<Time> {
   this : assert(_value >= 0);
-  const Time.seconds(num value) : this(value, .second);
-  const Time.hours(num value) : this(value, .hour);
-  const Time.minutes(num value) : this(value, .minute);
-  const Time.zero([TimeUnit? unit]) : this(0, unit ?? .second);
+  const new seconds(num value) : this(value, .second);
+  const new hours(num value) : this(value, .hour);
+  const new minutes(num value) : this(value, .minute);
+  const new zero([TimeUnit? unit]) : this(0, unit ?? .second);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

@@ -39,7 +39,7 @@ sealed class const MassUnit({
 }
 
 class NanoGram extends MassUnit {
-  const NanoGram._() : super(displayName: _nanoGrName, factorNanoGr: 1);
+  const new _() : super(displayName: _nanoGrName, factorNanoGr: 1);
 
   @override
   bool operator ==(Object other) => other is NanoGram;
@@ -49,7 +49,7 @@ class NanoGram extends MassUnit {
 }
 
 class MicroGram extends MassUnit {
-  const MicroGram._() : super(displayName: _mcgName, factorNanoGr: 1000);
+  const new _() : super(displayName: _mcgName, factorNanoGr: 1000);
 
   @override
   bool operator ==(Object other) => other is MicroGram;
@@ -59,7 +59,7 @@ class MicroGram extends MassUnit {
 }
 
 class MilliGram extends MassUnit {
-  const MilliGram._() : super(displayName: _mgName, factorNanoGr: 1000000);
+  const new _() : super(displayName: _mgName, factorNanoGr: 1000000);
 
   @override
   bool operator ==(Object other) => other is MilliGram;
@@ -69,7 +69,7 @@ class MilliGram extends MassUnit {
 }
 
 class Gram extends MassUnit {
-  const Gram._() : super(displayName: _gramName, factorNanoGr: 1000000000);
+  const new _() : super(displayName: _gramName, factorNanoGr: 1000000000);
   @override
   bool operator ==(Object other) => other is Gram;
 
@@ -78,7 +78,7 @@ class Gram extends MassUnit {
 }
 
 class KiloGram extends MassUnit {
-  const KiloGram._() : super(displayName: _kgName, factorNanoGr: 1000000000000);
+  const new _() : super(displayName: _kgName, factorNanoGr: 1000000000000);
   @override
   bool operator ==(Object other) => other is KiloGram;
 
@@ -87,7 +87,7 @@ class KiloGram extends MassUnit {
 }
 
 class U extends MassUnit {
-  const U({required num factorToNg})
+  const new({required num factorToNg})
     : super(displayName: _uName, factorNanoGr: factorToNg);
   @override
   bool operator ==(Object other) =>
