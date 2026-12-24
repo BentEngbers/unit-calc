@@ -1,7 +1,6 @@
 import 'package:test/expect.dart';
 import 'package:test/scaffolding.dart';
 import 'package:unit_calc/src/calc/enum/mass_unit.dart';
-import 'package:unit_calc/src/calc/enum/volume_unit.dart';
 import 'package:unit_calc/src/calc/numbers/mass.dart';
 import 'package:unit_calc/src/calc/numbers/mass_per_volume.dart';
 import 'package:unit_calc/src/calc/numbers/mass_per_volume_mass.dart';
@@ -15,11 +14,7 @@ void main() {
   group('AmountPerMLKG', () {
     test("throws an error if initialized with negative number", () {
       expect(
-        () => MassPerVolumeMass.perKg(
-          -4,
-          MassUnit.microGram,
-          VolumeUnit.milliLiters,
-        ),
+        () => MassPerVolumeMass.perKg(-4, MassUnit.microGram, .milliLiters),
         throwsAssertionError,
       );
     });
@@ -31,7 +26,7 @@ void main() {
     });
     test("check the to string method", () {
       expect(
-        '${const MassPerVolumeMass.perKg(0.0, MassUnit.microGram, VolumeUnit.milliLiters)}',
+        '${const MassPerVolumeMass.perKg(0.0, MassUnit.microGram, .milliLiters)}',
         "0 mcg/ml/kg",
       );
     });
@@ -45,7 +40,7 @@ void main() {
       final massPerMlKg = MassPerVolumeMass.perKg(
         amountPerMlKg,
         const U(factorToNg: 1),
-        VolumeUnit.milliLiters,
+        .milliLiters,
       );
       test("json round trip", () {
         expect(
@@ -57,13 +52,7 @@ void main() {
       test("mass multiplication", () {
         expect(
           massPerMlKg * Mass(mass, const U(factorToNg: 1)),
-          equals(
-            MassPerVolume(
-              result,
-              const U(factorToNg: 1),
-              VolumeUnit.milliLiters,
-            ),
-          ),
+          equals(MassPerVolume(result, const U(factorToNg: 1), .milliLiters)),
         );
       });
       final previousElements = testCases.takeWhile(
@@ -76,7 +65,7 @@ void main() {
         final previousMassPerMlKg = MassPerVolumeMass.perKg(
           previousElement.amountPerMlKg,
           const U(factorToNg: 1),
-          VolumeUnit.milliLiters,
+          .milliLiters,
         );
         test("Check $previousMassPerMlKg > $massPerMlKg ", () {
           expect(previousMassPerMlKg > massPerMlKg, isTrue);

@@ -15,7 +15,7 @@ final class const MassPerTime(
   this : assert(_value >= 0);
 
   const MassPerTime.zero([MassUnit? massUnit, TimeUnit? perTimeUnit])
-    : this(0, massUnit ?? MassUnit.kiloGram, perTimeUnit ?? TimeUnit.second);
+    : this(0, massUnit ?? MassUnit.kiloGram, perTimeUnit ?? .second);
 
   @override
   bool operator ==(Object other) =>
@@ -80,8 +80,6 @@ final class const MassPerTime(
     patientWeight.unit,
     perTimeUnit,
   );
-  Mass operator *(Time time) => Mass(
-    asNumber(massUnit, TimeUnit.hour) * time.asNumber(TimeUnit.hour),
-    massUnit,
-  );
+  Mass operator *(Time time) =>
+      Mass(asNumber(massUnit, .hour) * time.asNumber(.hour), massUnit);
 }

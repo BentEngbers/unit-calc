@@ -16,20 +16,20 @@ void main() {
     });
     test("multiply by volumePerTime", () {
       expect(
-        const VolumePerTime(3, VolumeUnit.milliLiters, TimeUnit.minute) *
-            const MassPerVolume(5, MassUnit.milliGram, VolumeUnit.milliLiters),
-        const MassPerTime(15, MassUnit.milliGram, TimeUnit.minute),
+        const VolumePerTime(3, .milliLiters, .minute) *
+            const MassPerVolume(5, MassUnit.milliGram, .milliLiters),
+        const MassPerTime(15, MassUnit.milliGram, .minute),
       );
     });
     const List<_testCase> testCases = [
       (
-        val: VolumePerTime(2, VolumeUnit.milliLiters, TimeUnit.minute),
-        unit: TimeUnit.hour,
+        val: VolumePerTime(2, .milliLiters, .minute),
+        unit: .hour,
         result: "120 ml/hr",
       ),
       (
-        val: VolumePerTime(60, VolumeUnit.milliLiters, TimeUnit.hour),
-        unit: TimeUnit.minute,
+        val: VolumePerTime(60, .milliLiters, .hour),
+        unit: .minute,
         result: "1 ml/min",
       ),
     ];
@@ -42,32 +42,18 @@ void main() {
       });
       test("test time conversion", () {
         expect(
-          val.asNumber(VolumeUnit.milliLiters, unit),
+          val.asNumber(.milliLiters, unit),
           VolumePerTime.fromJson(result).asNumber(),
         );
       });
     }
     test("test time conversion", () {
-      const volumePerTime = VolumePerTime(
-        2,
-        VolumeUnit.milliLiters,
-        TimeUnit.minute,
-      );
-      expect(
-        volumePerTime.as(VolumeUnit.milliLiters, TimeUnit.hour).toString(),
-        "120 ml/hr",
-      );
+      const volumePerTime = VolumePerTime(2, .milliLiters, .minute);
+      expect(volumePerTime.as(.milliLiters, .hour).toString(), "120 ml/hr");
     });
     test("test time conversion", () {
-      const volumePerTime = VolumePerTime(
-        10,
-        VolumeUnit.milliLiters,
-        TimeUnit.hour,
-      );
-      expect(
-        volumePerTime.as(VolumeUnit.milliLiters, TimeUnit.hour).toString(),
-        "10 ml/hr",
-      );
+      const volumePerTime = VolumePerTime(10, .milliLiters, .hour);
+      expect(volumePerTime.as(.milliLiters, .hour).toString(), "10 ml/hr");
     });
   });
 }

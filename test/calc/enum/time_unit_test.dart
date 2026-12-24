@@ -9,8 +9,8 @@ typedef _TimeUnitConversionTestCase = ({
   num value,
 });
 const List<_testCase> _testCases = [
-  (unit: TimeUnit.hour, name: "hr"),
-  (unit: TimeUnit.minute, name: "min"),
+  (unit: .hour, name: "hr"),
+  (unit: .minute, name: "min"),
 ];
 void main() {
   const min = TimeUnit.minute;

@@ -73,7 +73,7 @@ void main() {
     });
     const cases = <UnitConversion>[
       (from: Time.seconds(5), to: Time.minutes(5 / 60)),
-      (from: Time.seconds(7), to: Time(7 / 3600, TimeUnit.hour)),
+      (from: Time.seconds(7), to: Time(7 / 3600, .hour)),
       (from: Time.minutes(9), to: Time.seconds(9 * 60)),
       (from: Time.minutes(11), to: Time.hours(11 / 60)),
       (from: Time.hours(1), to: Time.seconds(3600)),

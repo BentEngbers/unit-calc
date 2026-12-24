@@ -16,13 +16,13 @@ final throwsInvalidJsonException = throwsA(isA<InvalidJsonException>());
 void main() {
   const List<_testCaseMultiplyVolume> testCases = [
     (
-      val: MassPerVolume(2.56, U(factorToNg: 1), VolumeUnit.milliLiters),
-      multiply: Volume(5, VolumeUnit.milliLiters),
+      val: MassPerVolume(2.56, U(factorToNg: 1), .milliLiters),
+      multiply: Volume(5, .milliLiters),
       result: Mass(12.8, U(factorToNg: 1)),
     ),
     (
-      val: MassPerVolume(2.56, MassUnit.kiloGram, VolumeUnit.milliLiters),
-      multiply: Volume(5, VolumeUnit.milliLiters),
+      val: MassPerVolume(2.56, MassUnit.kiloGram, .milliLiters),
+      multiply: Volume(5, .milliLiters),
       result: Mass(12.8, MassUnit.kiloGram),
     ),
   ];
@@ -30,7 +30,7 @@ void main() {
     test("Zero constructor", () {
       expect(
         const MassPerVolume.zero(),
-        const MassPerVolume(0, MassUnit.milliGram, VolumeUnit.liter),
+        const MassPerVolume(0, MassUnit.milliGram, .liter),
       );
     });
     test("Check extra units fail", () {
@@ -89,30 +89,28 @@ void main() {
         const MassPerVolume(
           5,
           MassUnit.milliGram,
-          VolumeUnit.milliLiters,
-        ).multiply(
-          const VolumePerTime(3, VolumeUnit.milliLiters, TimeUnit.hour),
-        ),
-        const MassPerTime(15, MassUnit.milliGram, TimeUnit.hour),
+          .milliLiters,
+        ).multiply(const VolumePerTime(3, .milliLiters, .hour)),
+        const MassPerTime(15, MassUnit.milliGram, .hour),
       );
     });
     test("multiply with volume from readme", () {
       expect(
-        const MassPerVolume(50, MassUnit.milliGram, VolumeUnit.liter) *
-            const Volume(100, VolumeUnit.milliLiters),
+        const MassPerVolume(50, MassUnit.milliGram, .liter) *
+            const Volume(100, .milliLiters),
         equals(const Mass.milliGrams(5)),
       );
     });
 
     test("throws an error if initialized with negative number", () {
       expect(
-        () => MassPerVolume(-1, MassUnit.microGram, VolumeUnit.milliLiters),
+        () => MassPerVolume(-1, MassUnit.microGram, .milliLiters),
         throwsAssertionError,
       );
     });
     test("check the to string method", () {
       expect(
-        '${const MassPerVolume(2.56, U(factorToNg: 1), VolumeUnit.milliLiters)}',
+        '${const MassPerVolume(2.56, U(factorToNg: 1), .milliLiters)}',
         "2.56 U/ml",
       );
     });

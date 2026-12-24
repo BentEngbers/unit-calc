@@ -10,7 +10,7 @@ void main() {
         20,
         MassUnit.gram,
         MassUnit.kiloGram,
-        TimeUnit.hour,
+        .hour,
       );
       expect(
         MassPerMassTime.fromJson(massPerMassTime.toJson()),
@@ -22,13 +22,13 @@ void main() {
         20,
         MassUnit.gram,
         MassUnit.kiloGram,
-        TimeUnit.hour,
+        .hour,
       );
       const massPerMassTime2 = MassPerMassTime(
         20.22,
         MassUnit.gram,
         MassUnit.kiloGram,
-        TimeUnit.hour,
+        .hour,
       );
       expect(massPerMassTime.hashCode, isNot(massPerMassTime2.hashCode));
       expect(massPerMassTime.hashCode, massPerMassTime.hashCode);
@@ -38,11 +38,11 @@ void main() {
         20,
         MassUnit.gram,
         MassUnit.kiloGram,
-        TimeUnit.hour,
+        .hour,
       );
       expect(
         massPerMassTime * const Mass(5, MassUnit.kiloGram),
-        const MassPerTime(100, MassUnit.gram, TimeUnit.hour),
+        const MassPerTime(100, MassUnit.gram, .hour),
       );
     });
     test("roundTrip json", () {
@@ -56,22 +56,17 @@ void main() {
         20.22,
         MassUnit.gram,
         MassUnit.kiloGram,
-        TimeUnit.hour,
+        .hour,
       );
       expect(massPerMassTime.toString(), "20.2 g/kg/hr");
     });
     test("perKg constructor", () {
       expect(
-        const MassPerMassTime.perKg(20, MassUnit.gram, TimeUnit.hour),
-        const MassPerMassTime(
-          20,
-          MassUnit.gram,
-          MassUnit.kiloGram,
-          TimeUnit.hour,
-        ),
+        const MassPerMassTime.perKg(20, MassUnit.gram, .hour),
+        const MassPerMassTime(20, MassUnit.gram, MassUnit.kiloGram, .hour),
       );
       expect(
-        () => MassPerMassTime.perKg(-1, MassUnit.gram, TimeUnit.hour),
+        () => MassPerMassTime.perKg(-1, MassUnit.gram, .hour),
         throwsAssertionError,
       );
     });

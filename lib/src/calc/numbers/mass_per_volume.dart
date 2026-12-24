@@ -14,11 +14,7 @@ class const MassPerVolume(
   this : assert(_value >= 0);
 
   const MassPerVolume.zero([MassUnit? massUnit, VolumeUnit? volumeUnit])
-    : this(
-        0,
-        massUnit ?? MassUnit.kiloGram,
-        volumeUnit ?? VolumeUnit.milliLiters,
-      );
+    : this(0, massUnit ?? MassUnit.kiloGram, volumeUnit ?? .milliLiters);
 
   Mass operator *(Volume volume) =>
       Mass(volume.asNumber(volumeUnit) * _value, massUnit);

@@ -1,7 +1,6 @@
 import 'package:test/expect.dart';
 import 'package:test/scaffolding.dart';
 import 'package:unit_calc/src/calc/enum/syringe_sizes.dart';
-import 'package:unit_calc/src/calc/enum/volume_unit.dart';
 import 'package:unit_calc/src/calc/numbers/mass.dart';
 import 'package:unit_calc/src/calc/numbers/volume.dart';
 
@@ -55,9 +54,9 @@ void main() {
       expect(() => Volume.fromJson("2 ml/mg"), throwsInvalidJsonException);
     });
     const decreasingVolumeList = [
-      Volume(2, VolumeUnit.milliLiters),
-      Volume(0.2, VolumeUnit.milliLiters),
-      Volume(0.1, VolumeUnit.milliLiters),
+      Volume(2, .milliLiters),
+      Volume(0.2, .milliLiters),
+      Volume(0.1, .milliLiters),
     ];
     for (final currentVolume in decreasingVolumeList) {
       test("test $currentVolume >= $currentVolume", () {

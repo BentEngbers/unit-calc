@@ -7,10 +7,10 @@ import 'package:unit_calc/unit_calc.dart';
 class const Time(final num _value, final TimeUnit unit)
     implements Number, Comparable<Time> {
   this : assert(_value >= 0);
-  const Time.seconds(num value) : this(value, TimeUnit.second);
-  const Time.hours(num value) : this(value, TimeUnit.hour);
-  const Time.minutes(num value) : this(value, TimeUnit.minute);
-  const Time.zero([TimeUnit? unit]) : this(0, unit ?? TimeUnit.second);
+  const Time.seconds(num value) : this(value, .second);
+  const Time.hours(num value) : this(value, .hour);
+  const Time.minutes(num value) : this(value, .minute);
+  const Time.zero([TimeUnit? unit]) : this(0, unit ?? .second);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -19,10 +19,10 @@ class const Time(final num _value, final TimeUnit unit)
           asNumber(other.unit) == other.asNumber(other.unit);
 
   factory Time.ofDuration(Duration duration) =>
-      Time(duration.inMilliseconds / 1000, TimeUnit.second);
+      Time(duration.inMilliseconds / 1000, .second);
 
   Duration get asDuration =>
-      Duration(milliseconds: (asNumber(TimeUnit.second) * 1000).round());
+      Duration(milliseconds: (asNumber(.second) * 1000).round());
 
   Time as([TimeUnit? toTime]) =>
       Time(_value * unit.convertFactor(toTime: toTime ?? unit), toTime ?? unit);
@@ -75,12 +75,12 @@ class const Time(final num _value, final TimeUnit unit)
   int get hashCode => Object.hash(_value, unit);
 
   String _timeDigits(TimeUnit unit) => switch (unit) {
-    TimeUnit.hour => asNumber(unit),
+    .hour => asNumber(unit),
     _ => asNumber(unit) % 60,
   }.floor().toString().padLeft(2, "0");
 
   String get asHHmmSS =>
-      '${_timeDigits(TimeUnit.hour)}:${_timeDigits(TimeUnit.minute)}:${_timeDigits(TimeUnit.second)}';
+      '${_timeDigits(.hour)}:${_timeDigits(.minute)}:${_timeDigits(.second)}';
 
   // ignore: non_constant_identifier_names
   String get asHHmmSS_short => switch (asHHmmSS) {
@@ -90,8 +90,7 @@ class const Time(final num _value, final TimeUnit unit)
 
   ///Returns the amount of complete seconds in [Time]
   /// Example: (5.9 seconds).toFullSeconds=5
-  int get toFullSeconds => asNumber(TimeUnit.second).floor();
+  int get toFullSeconds => asNumber(.second).floor();
 
-  Time truncatedDivision(num other) =>
-      Time.seconds(asNumber(TimeUnit.second) ~/ other);
+  Time truncatedDivision(num other) => Time.seconds(asNumber(.second) ~/ other);
 }

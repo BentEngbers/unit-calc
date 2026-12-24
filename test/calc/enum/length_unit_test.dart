@@ -10,8 +10,8 @@ typedef _TimeUnitConversionTestCase = ({
   num value,
 });
 const List<_testCase> _testCases = [
-  (unit: LengthUnit.centiMeter, name: "cm"),
-  (unit: LengthUnit.meter, name: "m"),
+  (unit: .centiMeter, name: "cm"),
+  (unit: .meter, name: "m"),
 ];
 void main() {
   const centiMeter = LengthUnit.centiMeter;

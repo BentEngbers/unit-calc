@@ -1,4 +1,3 @@
-import 'package:unit_calc/src/calc/enum/volume_unit.dart';
 import 'package:unit_calc/src/calc/numbers/volume.dart';
 
 enum SyringeSizes(final double value) {
@@ -11,5 +10,5 @@ enum SyringeSizes(final double value) {
   ml30(30),
   ml50(50);
 
-  Volume get volume => Volume(value, VolumeUnit.milliLiters);
+  Volume get volume => Volume(value, .milliLiters);
 }

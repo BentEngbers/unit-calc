@@ -102,39 +102,27 @@ void main() {
     const divisionTestCases = <UnitConversionDivision>[
       (
         amount: Mass(5, MassUnit.milliGram),
-        divisor: MassPerVolume(5, MassUnit.milliGram, VolumeUnit.milliLiters),
+        divisor: MassPerVolume(5, MassUnit.milliGram, .milliLiters),
         result: Volume.milliLiters(1),
       ),
       (
         amount: Mass(7, MassUnit.microGram),
-        divisor: MassPerVolume(
-          0.007,
-          MassUnit.milliGram,
-          VolumeUnit.milliLiters,
-        ),
+        divisor: MassPerVolume(0.007, MassUnit.milliGram, .milliLiters),
         result: Volume.milliLiters(1),
       ),
       (
         amount: Mass(7, MassUnit.microGram),
-        divisor: MassPerVolume(
-          0.007,
-          MassUnit.milliGram,
-          VolumeUnit.milliLiters,
-        ),
+        divisor: MassPerVolume(0.007, MassUnit.milliGram, .milliLiters),
         result: Volume.milliLiters(1),
       ),
       (
         amount: Mass(60, MassUnit.nanoGram),
-        divisor: MassPerVolume(
-          0.004,
-          MassUnit.microGram,
-          VolumeUnit.milliLiters,
-        ),
+        divisor: MassPerVolume(0.004, MassUnit.microGram, .milliLiters),
         result: Volume.milliLiters(15),
       ),
       (
         amount: Mass(60000000, MassUnit.nanoGram),
-        divisor: MassPerVolume(6, MassUnit.milliGram, VolumeUnit.milliLiters),
+        divisor: MassPerVolume(6, MassUnit.milliGram, .milliLiters),
         result: Volume.milliLiters(10),
       ),
     ];

@@ -13,25 +13,19 @@ void main() {
       expect(() => Length.meters(-1), throwsAssertionError);
     });
     test("meter throws an error if initialized with negative number", () {
-      expect(() => Length(-1, LengthUnit.meter), throwsAssertionError);
+      expect(() => Length(-1, .meter), throwsAssertionError);
     });
     test("check the to string method", () {
-      expect(const Length.zero(), const Length(0, LengthUnit.meter));
+      expect(const Length.zero(), const Length(0, .meter));
     });
     test("check the to string method", () {
-      expect('${const Length(2.56, LengthUnit.centiMeter)}', "2.56 cm");
+      expect('${const Length(2.56, .centiMeter)}', "2.56 cm");
     });
     test("equality false", () {
-      expect(
-        const Length.centiMeters(5) == const Length(5, LengthUnit.meter),
-        false,
-      );
+      expect(const Length.centiMeters(5) == const Length(5, .meter), false);
     });
     test("as", () {
-      expect(
-        const Length.meters(5).as(LengthUnit.centiMeter).toString(),
-        "500 cm",
-      );
+      expect(const Length.meters(5).as(.centiMeter).toString(), "500 cm");
     });
     test("as", () {
       expect(const Length.meters(5).as().toString(), "5 m");
@@ -66,10 +60,10 @@ void main() {
     });
 
     const decreasingLengthList = [
-      Length(1, LengthUnit.meter),
-      Length(99, LengthUnit.centiMeter),
-      Length(0.98, LengthUnit.meter),
-      Length(1, LengthUnit.centiMeter),
+      Length(1, .meter),
+      Length(99, .centiMeter),
+      Length(0.98, .meter),
+      Length(1, .centiMeter),
     ];
     for (final currentLength in decreasingLengthList) {
       test("test $currentLength >= $currentLength", () {
