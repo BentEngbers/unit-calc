@@ -14,7 +14,7 @@ void main() {
   group('AmountPerMLKG', () {
     test("throws an error if initialized with negative number", () {
       expect(
-        () => MassPerVolumeMass.perKg(-4, MassUnit.microGram, .milliLiters),
+        () => MassPerVolumeMass.perKg(-4, .microGram, .milliLiters),
         throwsAssertionError,
       );
     });
@@ -26,7 +26,7 @@ void main() {
     });
     test("check the to string method", () {
       expect(
-        '${const MassPerVolumeMass.perKg(0.0, MassUnit.microGram, .milliLiters)}',
+        '${const MassPerVolumeMass.perKg(0.0, .microGram, .milliLiters)}',
         "0 mcg/ml/kg",
       );
     });

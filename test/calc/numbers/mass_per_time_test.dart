@@ -9,21 +9,17 @@ void main() {
     test("zero value", () {
       expect(
         const MassPerTime.zero(),
-        const MassPerTime(0, MassUnit.kiloGram, .second),
+        const MassPerTime(0, .kiloGram, .second),
       );
     });
     test("multiply by time", () {
       expect(
-        const MassPerTime(60, MassUnit.kiloGram, .hour) *
-            (const Time.minutes(2)),
-        const Mass(2, MassUnit.kiloGram),
+        const MassPerTime(60, .kiloGram, .hour) * (const Time.minutes(2)),
+        const Mass(2, .kiloGram),
       );
     });
     test("throws an error if initialized with negative number", () {
-      expect(
-        () => MassPerTime(-6, MassUnit.microGram, .hour),
-        throwsAssertionError,
-      );
+      expect(() => MassPerTime(-6, .microGram, .hour), throwsAssertionError);
     });
     test("check the to string method", () {
       expect('${const MassPerTime(2.4, U(factorToNg: 1), .hour)}', "2.4 U/hr");
@@ -44,7 +40,7 @@ void main() {
     });
     test("equality different unit", () {
       expect(
-        const MassPerTime(2.4, MassUnit.microGram, .hour) ==
+        const MassPerTime(2.4, .microGram, .hour) ==
             const MassPerTime(2.4, U(factorToNg: 1), .hour),
         false,
       );
@@ -76,8 +72,8 @@ void main() {
       expect(MassPerTime.fromJson(massPerTime.toJson()), massPerTime);
     });
     test("roundTrip json", () {
-      const massPerTime = MassPerTime(60, MassUnit.kiloGram, .minute);
-      expect(massPerTime.asNumber(MassUnit.gram, .hour), equals(3600000));
+      const massPerTime = MassPerTime(60, .kiloGram, .minute);
+      expect(massPerTime.asNumber(.gram, .hour), equals(3600000));
     });
     test("wrong json", () {
       expect(
@@ -101,29 +97,25 @@ void main() {
     });
     test("equality different MassUnit and time unit", () {
       expect(
-        const MassPerTime(60, MassUnit.milliGram, .minute) ==
-            const MassPerTime(5000, MassUnit.microGram, .hour),
+        const MassPerTime(60, .milliGram, .minute) ==
+            const MassPerTime(5000, .microGram, .hour),
         false,
       );
     });
     test("divide by volume", () {
-      const concentration5mgPerMl = MassPerVolume(
-        5,
-        MassUnit.milliGram,
-        .milliLiters,
-      );
-      const massPerTime = MassPerTime(10000, MassUnit.microGram, .hour);
+      const concentration5mgPerMl = MassPerVolume(5, .milliGram, .milliLiters);
+      const massPerTime = MassPerTime(10000, .microGram, .hour);
       expect(
         massPerTime / concentration5mgPerMl,
         const VolumePerTime(2, .milliLiters, .hour),
       );
     });
     test("divide by mass", () {
-      const mass5Kg = Mass(5, MassUnit.kiloGram);
-      const massPerTime = MassPerTime(100, MassUnit.gram, .hour);
+      const mass5Kg = Mass(5, .kiloGram);
+      const massPerTime = MassPerTime(100, .gram, .hour);
       expect(
         massPerTime.divide(mass5Kg),
-        const MassPerMassTime(20, MassUnit.gram, MassUnit.kiloGram, .hour),
+        const MassPerMassTime(20, .gram, .kiloGram, .hour),
       );
     });
   });

@@ -17,8 +17,8 @@ void main() {
     test("multiply by volumePerTime", () {
       expect(
         const VolumePerTime(3, .milliLiters, .minute) *
-            const MassPerVolume(5, MassUnit.milliGram, .milliLiters),
-        const MassPerTime(15, MassUnit.milliGram, .minute),
+            const MassPerVolume(5, .milliGram, .milliLiters),
+        const MassPerTime(15, .milliGram, .minute),
       );
     });
     const List<_testCase> testCases = [

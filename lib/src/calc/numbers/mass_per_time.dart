@@ -15,7 +15,7 @@ final class const MassPerTime(
   this : assert(_value >= 0);
 
   const MassPerTime.zero([MassUnit? massUnit, TimeUnit? perTimeUnit])
-    : this(0, massUnit ?? MassUnit.kiloGram, perTimeUnit ?? .second);
+    : this(0, massUnit ?? .kiloGram, perTimeUnit ?? .second);
 
   @override
   bool operator ==(Object other) =>
@@ -43,7 +43,7 @@ final class const MassPerTime(
       switch (ParseUtilities.splitString(json)) {
         (String value, [String mass, String time]) => MassPerTime(
           num.parse(value),
-          MassUnit.fromJson(mass),
+          .fromJson(mass),
           TimeUnit.fromJson(time),
         ),
         _ => throw InvalidJsonException(json),

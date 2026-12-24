@@ -14,7 +14,7 @@ class const MassPerVolume(
   this : assert(_value >= 0);
 
   const MassPerVolume.zero([MassUnit? massUnit, VolumeUnit? volumeUnit])
-    : this(0, massUnit ?? MassUnit.kiloGram, volumeUnit ?? .milliLiters);
+    : this(0, massUnit ?? .kiloGram, volumeUnit ?? .milliLiters);
 
   Mass operator *(Volume volume) =>
       Mass(volume.asNumber(volumeUnit) * _value, massUnit);
@@ -56,7 +56,7 @@ class const MassPerVolume(
       switch (ParseUtilities.splitString(json)) {
         (String value, [String mass, String volume]) => MassPerVolume(
           num.parse(value),
-          MassUnit.fromJson(mass),
+          .fromJson(mass),
           VolumeUnit.fromJson(volume),
         ),
         _ => throw InvalidJsonException(json),

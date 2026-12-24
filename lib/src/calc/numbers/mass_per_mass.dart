@@ -18,7 +18,7 @@ class const MassPerMass(
   this : assert(_value >= 0);
 
   const MassPerMass.perKg(num value, MassUnit massUnit)
-    : this(value, massUnit, MassUnit.kiloGram);
+    : this(value, massUnit, .kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       "${NumberUtils.toDecimalString(_value, override, format)} ${massUnit.displayName}/${perMassUnit.displayName}";
@@ -32,8 +32,8 @@ class const MassPerMass(
       switch (ParseUtilities.splitString(json)) {
         (String value, [String mass, String perMass]) => MassPerMass(
           num.parse(value),
-          MassUnit.fromJson(mass),
-          MassUnit.fromJson(perMass),
+          .fromJson(mass),
+          .fromJson(perMass),
         ),
         _ => throw InvalidJsonException(json),
       };
@@ -70,7 +70,7 @@ class const MassPerMass(
 
   ///Example:  (5 mg/kg).multiplyWithMass(3 kg) = 15 mg
   Mass operator *(Mass mass) => Mass.milliGrams(
-    asNumber(massUnit: MassUnit.milliGram, perMassUnit: MassUnit.kiloGram) *
-        mass.asNumber(MassUnit.kiloGram),
+    asNumber(massUnit: .milliGram, perMassUnit: .kiloGram) *
+        mass.asNumber(.kiloGram),
   );
 }

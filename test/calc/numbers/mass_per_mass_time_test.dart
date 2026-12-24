@@ -6,43 +6,23 @@ import 'mass_per_volume_test.dart';
 void main() {
   group("MassPerMassTime", () {
     test("roundTrip json", () {
-      const massPerMassTime = MassPerMassTime(
-        20,
-        MassUnit.gram,
-        MassUnit.kiloGram,
-        .hour,
-      );
+      const massPerMassTime = MassPerMassTime(20, .gram, .kiloGram, .hour);
       expect(
         MassPerMassTime.fromJson(massPerMassTime.toJson()),
         massPerMassTime,
       );
     });
     test("roundTrip json", () {
-      const massPerMassTime = MassPerMassTime(
-        20,
-        MassUnit.gram,
-        MassUnit.kiloGram,
-        .hour,
-      );
-      const massPerMassTime2 = MassPerMassTime(
-        20.22,
-        MassUnit.gram,
-        MassUnit.kiloGram,
-        .hour,
-      );
+      const massPerMassTime = MassPerMassTime(20, .gram, .kiloGram, .hour);
+      const massPerMassTime2 = MassPerMassTime(20.22, .gram, .kiloGram, .hour);
       expect(massPerMassTime.hashCode, isNot(massPerMassTime2.hashCode));
       expect(massPerMassTime.hashCode, massPerMassTime.hashCode);
     });
     test("multiply by mass", () {
-      const massPerMassTime = MassPerMassTime(
-        20,
-        MassUnit.gram,
-        MassUnit.kiloGram,
-        .hour,
-      );
+      const massPerMassTime = MassPerMassTime(20, .gram, .kiloGram, .hour);
       expect(
-        massPerMassTime * const Mass(5, MassUnit.kiloGram),
-        const MassPerTime(100, MassUnit.gram, .hour),
+        massPerMassTime * const Mass(5, .kiloGram),
+        const MassPerTime(100, .gram, .hour),
       );
     });
     test("roundTrip json", () {
@@ -52,21 +32,16 @@ void main() {
       );
     });
     test("toDisplayString", () {
-      const massPerMassTime = MassPerMassTime(
-        20.22,
-        MassUnit.gram,
-        MassUnit.kiloGram,
-        .hour,
-      );
+      const massPerMassTime = MassPerMassTime(20.22, .gram, .kiloGram, .hour);
       expect(massPerMassTime.toString(), "20.2 g/kg/hr");
     });
     test("perKg constructor", () {
       expect(
-        const MassPerMassTime.perKg(20, MassUnit.gram, .hour),
-        const MassPerMassTime(20, MassUnit.gram, MassUnit.kiloGram, .hour),
+        const MassPerMassTime.perKg(20, .gram, .hour),
+        const MassPerMassTime(20, .gram, .kiloGram, .hour),
       );
       expect(
-        () => MassPerMassTime.perKg(-1, MassUnit.gram, .hour),
+        () => MassPerMassTime.perKg(-1, .gram, .hour),
         throwsAssertionError,
       );
     });

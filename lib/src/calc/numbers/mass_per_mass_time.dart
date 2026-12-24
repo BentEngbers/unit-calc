@@ -21,7 +21,7 @@ class const MassPerMassTime(
     num value,
     MassUnit massUnit,
     TimeUnit perTimeUnit,
-  ) : this(value, massUnit, MassUnit.kiloGram, perTimeUnit);
+  ) : this(value, massUnit, .kiloGram, perTimeUnit);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
@@ -39,8 +39,8 @@ class const MassPerMassTime(
         (String value, [String mass, String perMass, String perTime]) =>
           MassPerMassTime(
             num.parse(value),
-            MassUnit.fromJson(mass),
-            MassUnit.fromJson(perMass),
+            .fromJson(mass),
+            .fromJson(perMass),
             TimeUnit.fromJson(perTime),
           ),
         _ => throw InvalidJsonException(json),

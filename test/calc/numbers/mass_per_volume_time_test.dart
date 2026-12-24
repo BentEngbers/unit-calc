@@ -9,7 +9,7 @@ void main() {
   group('AmountPerMLTime', () {
     test("throws an error if initialized with negative number", () {
       expect(
-        () => MassPerVolumeTime(-4, MassUnit.microGram, .milliLiters, .hour),
+        () => MassPerVolumeTime(-4, .microGram, .milliLiters, .hour),
         throwsAssertionError,
       );
     });
@@ -47,9 +47,9 @@ void main() {
       expect(massPerVolumeTime.hashCode, isNot(massPerVolumeTime2.hashCode));
     });
     const List<MassPerVolumeTime> decreasingMassPerVolumeTime = [
-      MassPerVolumeTime(5, MassUnit.gram, .milliLiters, .hour),
-      MassPerVolumeTime(5, MassUnit.gram, .milliLiters, .minute),
-      MassPerVolumeTime(5, MassUnit.milliGram, .milliLiters, .minute),
+      MassPerVolumeTime(5, .gram, .milliLiters, .hour),
+      MassPerVolumeTime(5, .gram, .milliLiters, .minute),
+      MassPerVolumeTime(5, .milliGram, .milliLiters, .minute),
     ];
     for (final current in decreasingMassPerVolumeTime) {
       final previousValues = decreasingMassPerVolumeTime.takeWhile(

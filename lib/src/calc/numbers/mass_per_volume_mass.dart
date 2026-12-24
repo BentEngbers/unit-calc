@@ -23,7 +23,7 @@ class const MassPerVolumeMass(
     num value,
     MassUnit massUnit,
     VolumeUnit perVolumeUnit,
-  ) : this(value, massUnit, perVolumeUnit, MassUnit.kiloGram);
+  ) : this(value, massUnit, perVolumeUnit, .kiloGram);
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
       "${NumberUtils.toDecimalString(_value, override, format)} ${massUnit.displayName}/${perVolumeUnit.displayName}/${perMassUnit.displayName}";
@@ -40,9 +40,9 @@ class const MassPerVolumeMass(
         (String value, [String mass, String perVolume, String perMass]) =>
           MassPerVolumeMass(
             num.parse(value),
-            MassUnit.fromJson(mass),
+            .fromJson(mass),
             VolumeUnit.fromJson(perVolume),
-            MassUnit.fromJson(perMass),
+            .fromJson(perMass),
           ),
         _ => throw InvalidJsonException(json),
       };

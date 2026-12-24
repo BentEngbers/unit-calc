@@ -30,7 +30,7 @@ class const MassPerVolumeTime(
         (String number, [String mass, String volume, String time]) =>
           MassPerVolumeTime(
             num.parse(number),
-            MassUnit.fromJson(mass),
+            .fromJson(mass),
             VolumeUnit.fromJson(volume),
             TimeUnit.fromJson(time),
           ),

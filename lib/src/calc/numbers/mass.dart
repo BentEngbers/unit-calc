@@ -9,11 +9,11 @@ import 'package:unit_calc/unit_calc.dart';
 class const Mass(final num _value, final MassUnit unit) implements Number {
   this : assert(_value >= 0);
 
-  const Mass.kiloGrams(num value) : this(value, MassUnit.kiloGram);
+  const Mass.kiloGrams(num value) : this(value, .kiloGram);
 
-  const Mass.milliGrams(num value) : this(value, MassUnit.milliGram);
+  const Mass.milliGrams(num value) : this(value, .milliGram);
 
-  const Mass.zero([MassUnit? unit]) : this(0, unit ?? MassUnit.kiloGram);
+  const Mass.zero([MassUnit? unit]) : this(0, unit ?? .kiloGram);
 
   @override
   String toDisplayString([DigitPrecision? override, NumberFormat? format]) =>
@@ -50,14 +50,12 @@ class const Mass(final num _value, final MassUnit unit) implements Number {
   @override
   String toJson() => "$_value ${unit.toJson()}";
 
-  factory Mass.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass]) => Mass(
-          num.parse(value),
-          MassUnit.fromJson(mass),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory Mass.fromJson(String json) => switch (ParseUtilities.splitString(
+    json,
+  )) {
+    (String value, [String mass]) => Mass(num.parse(value), .fromJson(mass)),
+    _ => throw InvalidJsonException(json),
+  };
 
   @override
   bool operator ==(Object other) =>

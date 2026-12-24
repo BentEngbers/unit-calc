@@ -21,16 +21,16 @@ void main() {
       result: Mass(12.8, U(factorToNg: 1)),
     ),
     (
-      val: MassPerVolume(2.56, MassUnit.kiloGram, .milliLiters),
+      val: MassPerVolume(2.56, .kiloGram, .milliLiters),
       multiply: Volume(5, .milliLiters),
-      result: Mass(12.8, MassUnit.kiloGram),
+      result: Mass(12.8, .kiloGram),
     ),
   ];
   group('MassPerVolume', () {
     test("Zero constructor", () {
       expect(
         const MassPerVolume.zero(),
-        const MassPerVolume(0, MassUnit.milliGram, .liter),
+        const MassPerVolume(0, .milliGram, .liter),
       );
     });
     test("Check extra units fail", () {
@@ -88,15 +88,15 @@ void main() {
       expect(
         const MassPerVolume(
           5,
-          MassUnit.milliGram,
+          .milliGram,
           .milliLiters,
         ).multiply(const VolumePerTime(3, .milliLiters, .hour)),
-        const MassPerTime(15, MassUnit.milliGram, .hour),
+        const MassPerTime(15, .milliGram, .hour),
       );
     });
     test("multiply with volume from readme", () {
       expect(
-        const MassPerVolume(50, MassUnit.milliGram, .liter) *
+        const MassPerVolume(50, .milliGram, .liter) *
             const Volume(100, .milliLiters),
         equals(const Mass.milliGrams(5)),
       );
@@ -104,7 +104,7 @@ void main() {
 
     test("throws an error if initialized with negative number", () {
       expect(
-        () => MassPerVolume(-1, MassUnit.microGram, .milliLiters),
+        () => MassPerVolume(-1, .microGram, .milliLiters),
         throwsAssertionError,
       );
     });
