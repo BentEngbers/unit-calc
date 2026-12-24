@@ -1,12 +1,5 @@
 import '../../exceptions.dart';
 
-const _nanoGrName = "nanogr";
-const _mcgName = "mcg";
-const _mgName = "mg";
-const _kgName = "kg";
-const _gramName = "g";
-const _uName = "U";
-
 sealed class const MassUnit({
   required final String displayName,
   required final num factorNanoGr,
@@ -16,13 +9,14 @@ sealed class const MassUnit({
   static const milliGram = MilliGram._();
   static const microGram = MicroGram._();
   static const nanoGram = NanoGram._();
+
   factory fromJson(String json) => switch (json) {
-    _mgName => milliGram,
-    _mcgName => microGram,
-    _nanoGrName => nanoGram,
-    _gramName => gram,
-    _kgName => kiloGram,
-    _ when json.startsWith(_uName) => U(
+    MilliGram._name => milliGram,
+    MicroGram._name => microGram,
+    NanoGram._name => nanoGram,
+    Gram._name => gram,
+    KiloGram._name => kiloGram,
+    _ when json.startsWith(U._name) => U(
       factorToNg: num.parse(
         json.replaceFirst("U(factorNanoGr: ", '').replaceFirst(")", ""),
       ),
@@ -35,66 +29,47 @@ sealed class const MassUnit({
   String toJson() => displayName;
 
   @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MassUnit &&
+          runtimeType == other.runtimeType &&
+          factorNanoGr == other.factorNanoGr;
+
+  @override
+  int get hashCode => Object.hash(displayName, factorNanoGr);
+
+  @override
   String toString() => displayName;
 }
 
-class NanoGram extends MassUnit {
-  const new _() : super(displayName: _nanoGrName, factorNanoGr: 1);
-
-  @override
-  bool operator ==(Object other) => other is NanoGram;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const NanoGram._() extends MassUnit {
+  static const _name = "nanogr";
+  this : super(displayName: _name, factorNanoGr: 1);
 }
 
-class MicroGram extends MassUnit {
-  const new _() : super(displayName: _mcgName, factorNanoGr: 1000);
-
-  @override
-  bool operator ==(Object other) => other is MicroGram;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const MicroGram._() extends MassUnit {
+  static const _name = "mcg";
+  this : super(displayName: _name, factorNanoGr: 1000);
 }
 
-class MilliGram extends MassUnit {
-  const new _() : super(displayName: _mgName, factorNanoGr: 1000000);
-
-  @override
-  bool operator ==(Object other) => other is MilliGram;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const MilliGram._() extends MassUnit {
+  static const _name = "mg";
+  this : super(displayName: _name, factorNanoGr: 1000000);
 }
 
-class Gram extends MassUnit {
-  const new _() : super(displayName: _gramName, factorNanoGr: 1000000000);
-  @override
-  bool operator ==(Object other) => other is Gram;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const Gram._() extends MassUnit {
+  static const _name = "g";
+  this : super(displayName: _name, factorNanoGr: 1000000000);
 }
 
-class KiloGram extends MassUnit {
-  const new _() : super(displayName: _kgName, factorNanoGr: 1000000000000);
-  @override
-  bool operator ==(Object other) => other is KiloGram;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const KiloGram._() extends MassUnit {
+  static const _name = "kg";
+  this : super(displayName: _name, factorNanoGr: 1000000000000);
 }
 
-class U extends MassUnit {
-  const new({required num factorToNg})
-    : super(displayName: _uName, factorNanoGr: factorToNg);
-  @override
-  bool operator ==(Object other) =>
-      other is U && other.factorNanoGr == factorNanoGr;
-
-  @override
-  int get hashCode => Object.hash(displayName, factorNanoGr);
+class const U({required num factorToNg}) extends MassUnit {
+  static const _name = "U";
+  this : super(displayName: _name, factorNanoGr: factorToNg);
 
   @override
   String toJson() => "U(factorNanoGr: $factorNanoGr)";
