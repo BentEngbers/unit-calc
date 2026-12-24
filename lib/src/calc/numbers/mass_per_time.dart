@@ -39,15 +39,14 @@ final class const MassPerTime(
   @override
   String toJson() => "$_value ${massUnit.toJson()}/${perTimeUnit.toJson()}";
 
-  factory MassPerTime.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass, String time]) => MassPerTime(
-          num.parse(value),
-          .fromJson(mass),
-          TimeUnit.fromJson(time),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass, String time]) => MassPerTime(
+      num.parse(value),
+      .fromJson(mass),
+      TimeUnit.fromJson(time),
+    ),
+    _ => throw InvalidJsonException(json),
+  };
 
   MassPerTime _toMassUnit(MassUnit toMass) => MassPerTime(
     _value * massUnit.convertFactor(to: toMass),

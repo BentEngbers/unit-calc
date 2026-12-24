@@ -8,6 +8,6 @@ enum TimeUnit(final int factorSeconds, final String displayName) {
 
   String toJson() => displayName;
 
-  factory TimeUnit.fromJson(String json) =>
+  factory fromJson(String json) =>
       TimeUnit.values.firstWhere((e) => e.displayName == json);
 }

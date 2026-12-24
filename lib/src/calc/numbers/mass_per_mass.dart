@@ -28,15 +28,14 @@ class const MassPerMass(
   @override
   String toJson() => "$_value ${massUnit.toJson()}/${perMassUnit.toJson()}";
 
-  factory MassPerMass.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass, String perMass]) => MassPerMass(
-          num.parse(value),
-          .fromJson(mass),
-          .fromJson(perMass),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass, String perMass]) => MassPerMass(
+      num.parse(value),
+      .fromJson(mass),
+      .fromJson(perMass),
+    ),
+    _ => throw InvalidJsonException(json),
+  };
 
   @override
   bool operator ==(Object other) =>

@@ -6,6 +6,6 @@ enum LengthUnit(final int factorToCentiMeter, final String displayName) {
       factorToCentiMeter / toLength.factorToCentiMeter;
 
   String toJson() => displayName;
-  factory LengthUnit.fromJson(String json) =>
+  factory fromJson(String json) =>
       LengthUnit.values.firstWhere((e) => e.displayName == json);
 }

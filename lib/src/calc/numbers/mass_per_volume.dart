@@ -52,15 +52,14 @@ class const MassPerVolume(
   @override
   String toJson() => "$_value ${massUnit.toJson()}/${volumeUnit.toJson()}";
 
-  factory MassPerVolume.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass, String volume]) => MassPerVolume(
-          num.parse(value),
-          .fromJson(mass),
-          VolumeUnit.fromJson(volume),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass, String volume]) => MassPerVolume(
+      num.parse(value),
+      .fromJson(mass),
+      VolumeUnit.fromJson(volume),
+    ),
+    _ => throw InvalidJsonException(json),
+  };
 
   @override
   bool operator ==(Object other) =>

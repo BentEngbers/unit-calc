@@ -29,15 +29,14 @@ class const VolumePerTime(
   @override
   String toJson() => "$_value ${volumeUnit.toJson()}/${timeUnit.toJson()}";
 
-  factory VolumePerTime.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String volume, String timeUnit]) => VolumePerTime(
-          num.parse(value),
-          VolumeUnit.fromJson(volume),
-          TimeUnit.fromJson(timeUnit),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String volume, String timeUnit]) => VolumePerTime(
+      num.parse(value),
+      VolumeUnit.fromJson(volume),
+      TimeUnit.fromJson(timeUnit),
+    ),
+    _ => throw InvalidJsonException(json),
+  };
   VolumePerTime _toPerTimeUnit(TimeUnit toTime) => VolumePerTime(
     _value / timeUnit.convertFactor(toTime: toTime),
     volumeUnit,

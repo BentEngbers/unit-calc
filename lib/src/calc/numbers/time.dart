@@ -18,7 +18,7 @@ class const Time(final num _value, final TimeUnit unit)
           runtimeType == other.runtimeType &&
           asNumber(other.unit) == other.asNumber(other.unit);
 
-  factory Time.ofDuration(Duration duration) =>
+  factory ofDuration(Duration duration) =>
       Time(duration.inMilliseconds / 1000, .second);
 
   Duration get asDuration =>
@@ -62,14 +62,13 @@ class const Time(final num _value, final TimeUnit unit)
     return "$_value ${unit.toJson()}";
   }
 
-  factory Time.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass]) => Time(
-          num.parse(value),
-          TimeUnit.fromJson(mass),
-        ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass]) => Time(
+      num.parse(value),
+      TimeUnit.fromJson(mass),
+    ),
+    _ => throw InvalidJsonException(json),
+  };
 
   @override
   int get hashCode => Object.hash(_value, unit);

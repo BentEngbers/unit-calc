@@ -50,9 +50,7 @@ class const Mass(final num _value, final MassUnit unit) implements Number {
   @override
   String toJson() => "$_value ${unit.toJson()}";
 
-  factory Mass.fromJson(String json) => switch (ParseUtilities.splitString(
-    json,
-  )) {
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
     (String value, [String mass]) => Mass(num.parse(value), .fromJson(mass)),
     _ => throw InvalidJsonException(json),
   };

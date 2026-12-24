@@ -34,17 +34,16 @@ class const MassPerMassTime(
   String toJson() =>
       "$_value ${massUnit.toJson()}/${perMassUnit.toJson()}/${perTimeUnit.toJson()}";
 
-  factory MassPerMassTime.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass, String perMass, String perTime]) =>
-          MassPerMassTime(
-            num.parse(value),
-            .fromJson(mass),
-            .fromJson(perMass),
-            TimeUnit.fromJson(perTime),
-          ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass, String perMass, String perTime]) =>
+      MassPerMassTime(
+        num.parse(value),
+        .fromJson(mass),
+        .fromJson(perMass),
+        TimeUnit.fromJson(perTime),
+      ),
+    _ => throw InvalidJsonException(json),
+  };
 
   @override
   bool operator ==(Object other) =>

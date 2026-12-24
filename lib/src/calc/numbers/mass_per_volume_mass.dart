@@ -35,17 +35,16 @@ class const MassPerVolumeMass(
   String toJson() =>
       "$_value ${massUnit.toJson()}/${perVolumeUnit.displayName}/${perMassUnit.displayName}";
 
-  factory MassPerVolumeMass.fromJson(String json) =>
-      switch (ParseUtilities.splitString(json)) {
-        (String value, [String mass, String perVolume, String perMass]) =>
-          MassPerVolumeMass(
-            num.parse(value),
-            .fromJson(mass),
-            VolumeUnit.fromJson(perVolume),
-            .fromJson(perMass),
-          ),
-        _ => throw InvalidJsonException(json),
-      };
+  factory fromJson(String json) => switch (ParseUtilities.splitString(json)) {
+    (String value, [String mass, String perVolume, String perMass]) =>
+      MassPerVolumeMass(
+        num.parse(value),
+        .fromJson(mass),
+        VolumeUnit.fromJson(perVolume),
+        .fromJson(perMass),
+      ),
+    _ => throw InvalidJsonException(json),
+  };
 
   MassPerVolume operator *(Mass mass) => MassPerVolume(
     asNumber(massUnit: mass.unit) * mass.asNumber(),

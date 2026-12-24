@@ -16,7 +16,7 @@ sealed class const MassUnit({
   static const milliGram = MilliGram._();
   static const microGram = MicroGram._();
   static const nanoGram = NanoGram._();
-  factory MassUnit.fromJson(String json) => switch (json) {
+  factory fromJson(String json) => switch (json) {
     _mgName => milliGram,
     _mcgName => microGram,
     _nanoGrName => nanoGram,
