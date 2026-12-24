@@ -10,10 +10,10 @@ jobs:
       image: dart:3.14
     steps:
       - name: checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Cache pub dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /root/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
@@ -27,7 +27,7 @@ jobs:
       - name: format coverage
         run: dart run coverage:format_coverage --base-directory=. --report-on=./lib --lcov --in coverage --out coverage/lcov.info
 
-      - uses: VeryGoodOpenSource/very_good_coverage@v2
+      - uses: VeryGoodOpenSource/very_good_coverage@c953fca3e24a915e111cc6f55f03f756dcb3964c # v3.0.0
         with:
           path: "./coverage/lcov.info"
           min_coverage: 100

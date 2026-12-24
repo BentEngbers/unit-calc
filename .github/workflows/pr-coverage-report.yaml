@@ -15,10 +15,10 @@ jobs:
       checks: write
     steps:
       - name: checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Cache pub dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /root/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
@@ -33,14 +33,14 @@ jobs:
         run: dart run coverage:format_coverage --base-directory=. --report-on=./lib --lcov --in coverage --out coverage/lcov.info
 
       - name: Test Report
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: success() || failure() # run this step even if previous step failed
         with:
           name: Dart Test Report # Name of the check run which will be created
           path: ./test-results.json # Path to test results
           reporter: dart-json # Format of test results
 
-      - uses: romeovs/lcov-reporter-action@v0.3.1
+      - uses: romeovs/lcov-reporter-action@87a815f34ec27a5826abba44ce09bbc688da58fd # v0.4.0
         with:
           delete-old-comments: true
           lcov-file: ./coverage/lcov.info
